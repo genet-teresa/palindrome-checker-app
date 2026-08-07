@@ -1,27 +1,27 @@
-const number =document.getElementById("input");
+
 const button = document.getElementById("button");
-const result = document.getElementById("result");
 button.addEventListener("click", () => {
-    let n = number.value;
-    let isPrime = true;
-    if(n <= 1){
-        isPrime = false;
-    }
-    else{
-        for(let i = 2; i < n; i++){
-            if(n % i === 0){
-                isPrime = false;
-                break;
-            }
+    const input = document.getElementById("input").value;
+    const result = document.getElementById("result");
+    if (input){
+        const norm = input.replace(/[^a-zA-z0-9]/g, "").toLowerCase();
+        const rev = norm.split("").reverse().join("");
+        
+        if(norm === rev) {
+            result.textContent = `"${input}" is palindrome!` ;
+            result.style.color = "green";
+        }
+        else {
+            result.textContent = `"${input}" is not a palindrome` ;
+            result.style.color = "red";
         }
     }
-
-    if(isPrime){
-        result.textContent = "the number is prime";
-    }
-    else{
-        result.textContent = "the number is not prime and dont enter negative number";
-    }
+    else {
+        result.textContent = "please enter some text.";
+        result.style.color = "orange";
+            
+        }
+        
     
 
 });
